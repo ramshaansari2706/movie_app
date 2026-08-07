@@ -1,15 +1,27 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <title>Movie</title>
 </head>
+
 <body>
 
 <h1>Movie Page</h1>
 
+<h2 id="movieId"></h2>
+
 <script>
-const movieId = window.location.pathname.split("/").pop();
-document.write("<h2>Movie ID: " + movieId + "</h2>");
+
+let path = window.location.pathname;
+
+// /movie/123
+
+let movieId = path.split("/").pop();
+
+document.getElementById("movieId").innerText =
+"Movie Id = " + movieId;
+
 </script>
 
 </body>
