@@ -1,27 +1,26 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <title>Movie</title>
 </head>
-
 <body>
 
 <h1>Movie Page</h1>
 
-<h2 id="movieId"></h2>
+<p id="path"></p>
+<p id="movieId"></p>
 
 <script>
+    const savedPath = sessionStorage.getItem("redirect");
+    const path = savedPath || window.location.pathname;
 
-let path = window.location.pathname;
+    sessionStorage.removeItem("redirect");
 
-// /movie/123
+    document.getElementById("path").innerText = "Path = " + path;
 
-let movieId = path.split("/").pop();
+    const movieId = path.split("/").pop();
 
-document.getElementById("movieId").innerText =
-"Movie Id = " + movieId;
-
+    document.getElementById("movieId").innerText = "Movie ID = " + movieId;
 </script>
 
 </body>
